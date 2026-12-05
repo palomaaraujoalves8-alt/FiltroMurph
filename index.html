@@ -66,9 +66,8 @@
             letter-spacing: 1.5px;
             margin-bottom: 12px;
             line-height: 1.15;
-            background: linear-gradient(90deg, #F16623 0%, #ff9e44 50%, #2563eb 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: #749c32;
+            -webkit-text-stroke: 1.5px #000000;
         }
 
         .mask-desc {
@@ -81,9 +80,9 @@
         }
 
         .btn-load-filter {
-            background: linear-gradient(135deg, #F16623 0%, #ea580c 50%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #749c32 0%, #4d6b1e 100%);
             color: #fff;
-            border: none;
+            border: 2px solid #000000;
             padding: 14px 30px;
             border-radius: 40px;
             font-family: 'Inter', sans-serif;
@@ -92,7 +91,7 @@
             text-transform: uppercase;
             letter-spacing: 1.2px;
             cursor: pointer;
-            box-shadow: 0 8px 25px rgba(241, 102, 35, 0.45);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
             display: inline-flex;
             align-items: center;
             gap: 10px;
@@ -102,14 +101,24 @@
             transform: scale(0.95);
         }
 
-        /* SELETOR LIMPO NO TOPO COM FRASE E SUBTÍTULO MURPH CT TITÃ 2026 */
+        /* MOLDURA / ARTE SEM FUNDO EM TELA CHEIA */
+        .frame-overlay-img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        /* BLOCO SUPERIOR CENTRALIZADO SEM INVADIR AS LATERAIS DA ARTE */
         .badge-card {
             position: absolute;
-            top: max(66px, env(safe-area-inset-top) + 44px);
+            top: max(68px, env(safe-area-inset-top) + 46px);
             left: 50%;
             transform: translateX(-50%);
-            width: calc(100% - 20px);
-            max-width: 410px;
+            width: calc(100% - 64px);
+            max-width: 340px;
             z-index: 999;
             text-align: center;
             display: flex;
@@ -122,42 +131,8 @@
             box-shadow: none;
         }
 
-        .badge-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            width: 100%;
-        }
-
-        .btn-arrow {
-            flex-shrink: 0;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.65);
-            background: rgba(9, 13, 22, 0.6);
-            color: #ffffff;
-            font-family: 'Inter', Arial, sans-serif;
-            font-size: 19px;
-            font-weight: 800;
-            line-height: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
-            touch-action: manipulation;
-        }
-
-        .btn-arrow:active {
-            transform: scale(0.86);
-            background: rgba(241, 102, 35, 0.8);
-        }
-
         .badge-title-wrap {
-            flex: 1;
-            min-width: 0;
+            width: 100%;
             cursor: pointer;
             padding: 2px 4px;
             touch-action: manipulation;
@@ -168,15 +143,15 @@
         }
 
         .badge-title {
-            font-size: clamp(16px, 4.3vw, 23px);
+            font-size: clamp(16px, 4.3vw, 22px);
             font-weight: 800;
-            line-height: 1.12;
+            line-height: 1.14;
             letter-spacing: 0.4px;
             text-transform: uppercase;
-            background: linear-gradient(90deg, #F16623 0%, #ff9d3b 48%, #2563eb 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0px 2px 6px rgba(0, 0, 0, 0.96));
+            color: #79a334;
+            -webkit-text-stroke: 1.3px #000000;
+            paint-order: stroke fill;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
             display: block;
             white-space: nowrap;
             overflow: hidden;
@@ -184,30 +159,66 @@
         }
 
         .badge-title.long-phrase {
-            font-size: clamp(12.5px, 3.3vw, 17px);
+            font-size: clamp(12.5px, 3.2vw, 16.5px);
             letter-spacing: 0.2px;
         }
 
         .badge-subtitle {
             font-family: 'Inter', sans-serif;
-            font-size: clamp(10px, 2.8vw, 13px);
+            font-size: clamp(10px, 2.7vw, 12.5px);
             font-weight: 800;
-            letter-spacing: 1px;
+            letter-spacing: 0.9px;
             text-transform: uppercase;
             color: #ffffff;
+            -webkit-text-stroke: 0.8px #000000;
+            paint-order: stroke fill;
             margin-top: 3px;
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.98);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.98);
             display: block;
+        }
+
+        .badge-nav-inline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .btn-arrow {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, 0.85);
+            background: rgba(116, 156, 50, 0.9);
+            color: #ffffff;
+            font-family: 'Inter', Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+            touch-action: manipulation;
+        }
+
+        .btn-arrow:active {
+            transform: scale(0.86);
+            background: rgba(77, 107, 30, 0.95);
         }
 
         .badge-counter {
             font-family: 'Inter', sans-serif;
             font-size: 9px;
             font-weight: 800;
-            letter-spacing: 0.5px;
-            color: #e2e8f0;
-            margin-top: 2px;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95);
+            letter-spacing: 0.4px;
+            color: #ffffff;
+            -webkit-text-stroke: 0.6px #000000;
+            paint-order: stroke fill;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.95);
         }
 
         #flashEffect {
@@ -240,10 +251,10 @@
         }
 
         .btn-share-native {
-            background: linear-gradient(135deg, #F16623, #1d4ed8);
-            color: #fff; border: none; padding: 8px 16px;
+            background: linear-gradient(135deg, #749c32, #4d6b1e);
+            color: #fff; border: 1px solid #000; padding: 8px 16px;
             border-radius: 12px; font-weight: bold; font-size: 12px;
-            cursor: pointer; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.5);
+            cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
             display: flex; align-items: center; gap: 6px;
         }
 
@@ -254,35 +265,49 @@
             cursor: pointer; display: flex; align-items: center; gap: 6px;
         }
 
-        .controls-bar {
-            position: absolute; bottom: max(20px, env(safe-area-inset-bottom));
-            left: 50%; transform: translateX(-50%); width: 65%; max-width: 260px;
-            display: flex; justify-content: space-around; align-items: center;
-            padding: 10px 15px; background: rgba(12, 12, 18, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            border-radius: 40px; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
+        /* BOTÕES SOLTOS NAS LATERAIS SEM CAIXA PRETA EM VOLTA */
+        .btn-icon {
+            position: absolute;
+            bottom: clamp(142px, 22vh, 192px);
+            left: 34px;
+            background: linear-gradient(135deg, #79a334 0%, #587822 100%);
+            border: 2px solid #000000;
+            color: #fff;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            touch-action: manipulation;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
             z-index: 999;
         }
 
-        .btn-icon {
-            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #fff; width: 44px; height: 44px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; touch-action: manipulation;
-        }
-
         .btn-icon svg { width: 20px; height: 20px; fill: #ffffff; }
-        .btn-icon:active { transform: scale(0.90); background: rgba(255, 255, 255, 0.22); }
+        .btn-icon:active { transform: scale(0.90); }
 
         .btn-shutter {
-            background: #ffffff; width: 62px; height: 62px; border-radius: 50%;
-            border: 4px solid rgba(241, 102, 35, 0.95); display: flex;
-            align-items: center; justify-content: center; cursor: pointer;
-            box-shadow: 0 0 24px rgba(241, 102, 35, 0.6); touch-action: manipulation;
+            position: absolute;
+            bottom: clamp(138px, 21.5vh, 188px);
+            right: 34px;
+            background: linear-gradient(135deg, #79a334 0%, #587822 100%);
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 3px solid #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.72);
+            touch-action: manipulation;
+            z-index: 999;
         }
 
-        .btn-shutter svg { width: 26px; height: 26px; fill: #1d4ed8; }
-        .btn-shutter:active { transform: scale(0.92); background: #e2e8f0; }
+        .btn-shutter svg { width: 25px; height: 25px; fill: #ffffff; }
+        .btn-shutter:active { transform: scale(0.92); }
     </style>
 </head>
 <body>
@@ -298,16 +323,18 @@
     <div class="stage" id="stageArea">
         <video id="webcam" autoplay playsinline muted></video>
 
+        <img id="frameOverlayImg" class="frame-overlay-img" crossorigin="anonymous" alt="Murph CT Titã 2026">
+
         <div class="badge-card" id="badgeCard">
-            <div class="badge-row">
+            <div class="badge-title-wrap" onclick="nextBadge()" title="Toque para mudar frase">
+                <span id="badgeTitle" class="badge-title">EU VENCI</span>
+                <span id="badgeSubtitle" class="badge-subtitle">MURPH CT TITÃ 2026</span>
+            </div>
+            <div class="badge-nav-inline">
                 <button type="button" class="btn-arrow" onclick="prevBadge()" title="Frase anterior" aria-label="Frase anterior">&#8249;</button>
-                <div class="badge-title-wrap" onclick="nextBadge()" title="Toque para mudar frase">
-                    <span id="badgeTitle" class="badge-title">EU VENCI</span>
-                    <span id="badgeSubtitle" class="badge-subtitle">MURPH CT TITÃ 2026</span>
-                </div>
+                <span id="badgeCounter" class="badge-counter">1 / 6 • TOQUE</span>
                 <button type="button" class="btn-arrow" onclick="nextBadge()" title="Próxima frase" aria-label="Próxima frase">&#8250;</button>
             </div>
-            <span id="badgeCounter" class="badge-counter">1 / 6 • TOQUE NAS SETAS</span>
         </div>
 
         <div id="flashEffect"></div>
@@ -322,20 +349,18 @@
 
         <canvas id="photoCanvas" style="display: none;"></canvas>
 
-        <div class="controls-bar">
-            <button type="button" class="btn-icon" onclick="switchCam()" title="Inverter Câmera">
-                <svg viewBox="0 0 24 24"><path d="M20 4h-3.17L15 2H9L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
-            </button>
+        <button type="button" class="btn-icon" onclick="switchCam()" title="Inverter Câmera" aria-label="Inverter Câmera">
+            <svg viewBox="0 0 24 24"><path d="M20 4h-3.17L15 2H9L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 13c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+        </button>
 
-            <button type="button" class="btn-shutter" onclick="takePhoto()" title="Tirar Foto">
-                <svg viewBox="0 0 24 24"><path d="M12 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm10-3h-3.17L17 4H7L5.17 6H2v14h20V6zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
-            </button>
-        </div>
+        <button type="button" class="btn-shutter" onclick="takePhoto()" title="Tirar Foto" aria-label="Tirar Foto">
+            <svg viewBox="0 0 24 24"><path d="M12 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3zm10-3h-3.17L17 4H7L5.17 6H2v14h20V6zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+        </button>
     </div>
 
     <script>
         (async function purgeOldCacheOnOpen() {
-            const APP_VERSION = '2026.12.05-murph-v2';
+            const APP_VERSION = '2026.12.05-murph-v6';
             const VERSION_KEY = 'murph_ct_tita_app_ver';
             const RELOAD_GUARD_KEY = 'murph_ct_tita_reloaded_' + APP_VERSION;
 
@@ -404,7 +429,7 @@
                 }
             }
             if (subEl) subEl.textContent = SUBTITLE_TEXT;
-            if (countEl) countEl.textContent = (currentBadgeIndex + 1) + ' / ' + total + ' • TOQUE NAS SETAS';
+            if (countEl) countEl.textContent = (currentBadgeIndex + 1) + ' / ' + total + ' • TOQUE';
         }
 
         function nextBadge() {
@@ -436,19 +461,41 @@
         })();
 
         function initializeExperience() {
+            const frameOverlayImg = document.getElementById('frameOverlayImg');
             const maskScreen = document.getElementById('maskScreen');
             const stageArea = document.getElementById('stageArea');
+            const cacheBuster = 'v=' + Date.now();
 
-            if (maskScreen) {
-                maskScreen.style.opacity = '0';
-                setTimeout(function() {
-                    maskScreen.style.display = 'none';
-                    if (stageArea) stageArea.classList.add('active');
-                }, 300);
-            } else if (stageArea) {
-                stageArea.classList.add('active');
+            if (frameOverlayImg) {
+                frameOverlayImg.src = "https://i.ibb.co/gM9Q73JJ/ajuste-final-sem-fundo.png?" + cacheBuster;
             }
-            startCamera(currentFacingMode);
+
+            let revealed = false;
+            function revealStage() {
+                if (revealed) return;
+                revealed = true;
+                if (maskScreen) {
+                    maskScreen.style.opacity = '0';
+                    setTimeout(function() {
+                        maskScreen.style.display = 'none';
+                        if (stageArea) stageArea.classList.add('active');
+                    }, 300);
+                } else if (stageArea) {
+                    stageArea.classList.add('active');
+                }
+                startCamera(currentFacingMode);
+            }
+
+            if (frameOverlayImg) {
+                frameOverlayImg.onload = revealStage;
+                frameOverlayImg.onerror = revealStage;
+                if (frameOverlayImg.complete && frameOverlayImg.naturalWidth !== 0) {
+                    revealStage();
+                }
+            } else {
+                revealStage();
+            }
+            setTimeout(revealStage, 800);
         }
 
         async function startCamera(facing) {
@@ -527,6 +574,7 @@
             triggerFlashAndToast();
             const canvas = document.getElementById('photoCanvas');
             const video = document.getElementById('webcam');
+            const frameOverlayImg = document.getElementById('frameOverlayImg');
             if (!canvas || !video || !video.videoWidth || !video.videoHeight) return;
 
             const ctx = canvas.getContext('2d');
@@ -546,6 +594,24 @@
 
             ctx.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, canvas.width, canvas.height);
 
+            if (frameOverlayImg && frameOverlayImg.complete && frameOverlayImg.naturalWidth !== 0) {
+                const imgRatio = frameOverlayImg.naturalWidth / frameOverlayImg.naturalHeight;
+                let drawW = canvas.width;
+                let drawH = canvas.height;
+                let drawX = 0;
+                let drawY = 0;
+
+                if (imgRatio > cRatio) {
+                    drawW = canvas.height * imgRatio;
+                    drawX = (canvas.width - drawW) / 2;
+                } else {
+                    drawH = canvas.width / imgRatio;
+                    drawY = (canvas.height - drawH) / 2;
+                }
+
+                ctx.drawImage(frameOverlayImg, drawX, drawY, drawW, drawH);
+            }
+
             ctx.save();
             const current = badgeList[currentBadgeIndex];
             const titleFontSize = current.title.length > 20 ? 37 : 48;
@@ -555,27 +621,26 @@
             ctx.font = '800 ' + titleFontSize + 'px "Inter", sans-serif';
             ctx.textAlign = 'center';
 
-            const textGrad = ctx.createLinearGradient(120, 0, 960, 0);
-            textGrad.addColorStop(0, '#F16623');
-            textGrad.addColorStop(0.48, '#ff9d3b');
-            textGrad.addColorStop(1, '#2563eb');
+            const textGrad = ctx.createLinearGradient(0, titleY - 40, 0, titleY + 12);
+            textGrad.addColorStop(0, '#85b03b');
+            textGrad.addColorStop(1, '#587822');
 
             ctx.lineJoin = 'round';
-            ctx.lineWidth = 6;
-            ctx.strokeStyle = 'rgba(0, 0, 0, 0.94)';
+            ctx.lineWidth = 7;
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.96)';
             ctx.strokeText(current.title, canvas.width / 2, titleY);
 
             ctx.fillStyle = textGrad;
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.94)';
-            ctx.shadowBlur = 8;
-            ctx.shadowOffsetY = 3;
-            ctx.fillText(current.title, canvas.width / 2, titleY);
-
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
             ctx.shadowBlur = 6;
             ctx.shadowOffsetY = 2;
+            ctx.fillText(current.title, canvas.width / 2, titleY);
+
+            ctx.shadowBlur = 5;
+            ctx.shadowOffsetY = 2;
             ctx.font = '800 26px "Inter", sans-serif';
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = 'rgba(0, 0, 0, 0.95)';
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.96)';
             ctx.strokeText(SUBTITLE_TEXT, canvas.width / 2, subtitleY);
             ctx.fillStyle = '#ffffff';
             ctx.fillText(SUBTITLE_TEXT, canvas.width / 2, subtitleY);
