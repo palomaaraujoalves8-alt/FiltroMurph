@@ -102,16 +102,6 @@
             transform: scale(0.95);
         }
 
-        /* MOLDURA / ARTE SEM FUNDO EM TELA CHEIA */
-        .frame-overlay-img {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            object-fit: cover;
-            pointer-events: none;
-            z-index: 3;
-        }
-
         /* SELETOR LIMPO NO TOPO COM FRASE E SUBTÍTULO MURPH CT TITÃ 2026 */
         .badge-card {
             position: absolute;
@@ -308,8 +298,6 @@
     <div class="stage" id="stageArea">
         <video id="webcam" autoplay playsinline muted></video>
 
-        <img id="frameOverlayImg" class="frame-overlay-img" crossorigin="anonymous" alt="Murph CT Titã 2026">
-
         <div class="badge-card" id="badgeCard">
             <div class="badge-row">
                 <button type="button" class="btn-arrow" onclick="prevBadge()" title="Frase anterior" aria-label="Frase anterior">&#8249;</button>
@@ -347,7 +335,7 @@
 
     <script>
         (async function purgeOldCacheOnOpen() {
-            const APP_VERSION = '2026.12.05-murph-v1';
+            const APP_VERSION = '2026.12.05-murph-v2';
             const VERSION_KEY = 'murph_ct_tita_app_ver';
             const RELOAD_GUARD_KEY = 'murph_ct_tita_reloaded_' + APP_VERSION;
 
@@ -448,41 +436,19 @@
         })();
 
         function initializeExperience() {
-            const frameOverlayImg = document.getElementById('frameOverlayImg');
             const maskScreen = document.getElementById('maskScreen');
             const stageArea = document.getElementById('stageArea');
-            const cacheBuster = 'v=' + Date.now();
 
-            if (frameOverlayImg) {
-                frameOverlayImg.src = "https://i.ibb.co/V8j6tm4/semfundodefiniti.png?" + cacheBuster;
+            if (maskScreen) {
+                maskScreen.style.opacity = '0';
+                setTimeout(function() {
+                    maskScreen.style.display = 'none';
+                    if (stageArea) stageArea.classList.add('active');
+                }, 300);
+            } else if (stageArea) {
+                stageArea.classList.add('active');
             }
-
-            let revealed = false;
-            function revealStage() {
-                if (revealed) return;
-                revealed = true;
-                if (maskScreen) {
-                    maskScreen.style.opacity = '0';
-                    setTimeout(function() {
-                        maskScreen.style.display = 'none';
-                        if (stageArea) stageArea.classList.add('active');
-                    }, 300);
-                } else if (stageArea) {
-                    stageArea.classList.add('active');
-                }
-                startCamera(currentFacingMode);
-            }
-
-            if (frameOverlayImg) {
-                frameOverlayImg.onload = revealStage;
-                frameOverlayImg.onerror = revealStage;
-                if (frameOverlayImg.complete && frameOverlayImg.naturalWidth !== 0) {
-                    revealStage();
-                }
-            } else {
-                revealStage();
-            }
-            setTimeout(revealStage, 800);
+            startCamera(currentFacingMode);
         }
 
         async function startCamera(facing) {
@@ -561,7 +527,6 @@
             triggerFlashAndToast();
             const canvas = document.getElementById('photoCanvas');
             const video = document.getElementById('webcam');
-            const frameOverlayImg = document.getElementById('frameOverlayImg');
             if (!canvas || !video || !video.videoWidth || !video.videoHeight) return;
 
             const ctx = canvas.getContext('2d');
@@ -580,24 +545,6 @@
             }
 
             ctx.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, canvas.width, canvas.height);
-
-            if (frameOverlayImg && frameOverlayImg.complete && frameOverlayImg.naturalWidth !== 0) {
-                const imgRatio = frameOverlayImg.naturalWidth / frameOverlayImg.naturalHeight;
-                let drawW = canvas.width;
-                let drawH = canvas.height;
-                let drawX = 0;
-                let drawY = 0;
-
-                if (imgRatio > cRatio) {
-                    drawW = canvas.height * imgRatio;
-                    drawX = (canvas.width - drawW) / 2;
-                } else {
-                    drawH = canvas.width / imgRatio;
-                    drawY = (canvas.height - drawH) / 2;
-                }
-
-                ctx.drawImage(frameOverlayImg, drawX, drawY, drawW, drawH);
-            }
 
             ctx.save();
             const current = badgeList[currentBadgeIndex];
