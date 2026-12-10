@@ -101,20 +101,6 @@
             transform: scale(0.95);
         }
 
-        /* FUNDO BRANCO APENAS NA REGIÃO DO KETTLEBELL "CT" INFERIOR */
-        .kettlebell-ct-backdrop {
-            position: absolute;
-            left: 50%;
-            bottom: clamp(86px, 13.5vh, 122px);
-            transform: translateX(-50%);
-            width: 68px;
-            height: 68px;
-            border-radius: 16px;
-            background: #ffffff;
-            pointer-events: none;
-            z-index: 2;
-        }
-
         /* MOLDURA / ARTE SEM FUNDO EM TELA CHEIA */
         .frame-overlay-img {
             position: absolute;
@@ -337,7 +323,6 @@
     <div class="stage" id="stageArea">
         <video id="webcam" autoplay playsinline muted></video>
 
-        <div class="kettlebell-ct-backdrop" aria-hidden="true"></div>
         <img id="frameOverlayImg" class="frame-overlay-img" crossorigin="anonymous" alt="Murph CT Titã 2026">
 
         <div class="badge-card" id="badgeCard">
@@ -375,7 +360,7 @@
 
     <script>
         (async function purgeOldCacheOnOpen() {
-            const APP_VERSION = '2026.12.05-murph-v8';
+            const APP_VERSION = '2026.12.05-murph-v7';
             const VERSION_KEY = 'murph_ct_tita_app_ver';
             const RELOAD_GUARD_KEY = 'murph_ct_tita_reloaded_' + APP_VERSION;
 
@@ -482,7 +467,7 @@
             const cacheBuster = 'v=' + Date.now();
 
             if (frameOverlayImg) {
-                frameOverlayImg.src = "https://i.ibb.co/YFxqLv6Z/semfundodefiniti.png?" + cacheBuster;
+                frameOverlayImg.src = "https://i.ibb.co/TD0p2Lzf/semfundodefiniti.png?" + cacheBuster;
             }
 
             let revealed = false;
@@ -608,27 +593,6 @@
             }
 
             ctx.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, canvas.width, canvas.height);
-
-            /* Fundo branco apenas na pequena área do kettlebell "CT" inferior */
-            ctx.save();
-            ctx.fillStyle = '#ffffff';
-            const patchSize = 165;
-            const patchX = (canvas.width - patchSize) / 2;
-            const patchY = canvas.height - 345;
-            const radius = 36;
-            ctx.beginPath();
-            ctx.moveTo(patchX + radius, patchY);
-            ctx.lineTo(patchX + patchSize - radius, patchY);
-            ctx.quadraticCurveTo(patchX + patchSize, patchY, patchX + patchSize, patchY + radius);
-            ctx.lineTo(patchX + patchSize, patchY + patchSize - radius);
-            ctx.quadraticCurveTo(patchX + patchSize, patchY + patchSize, patchX + patchSize - radius, patchY + patchSize);
-            ctx.lineTo(patchX + radius, patchY + patchSize);
-            ctx.quadraticCurveTo(patchX, patchY + patchSize, patchX, patchY + patchSize - radius);
-            ctx.lineTo(patchX, patchY + radius);
-            ctx.quadraticCurveTo(patchX, patchY, patchX + radius, patchY);
-            ctx.closePath();
-            ctx.fill();
-            ctx.restore();
 
             if (frameOverlayImg && frameOverlayImg.complete && frameOverlayImg.naturalWidth !== 0) {
                 const imgRatio = frameOverlayImg.naturalWidth / frameOverlayImg.naturalHeight;
