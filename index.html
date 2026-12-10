@@ -29,7 +29,7 @@
             max-width: 430px; max-height: 900px;
             background: #000; overflow: hidden;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.25s ease;
         }
 
         .stage.active {
@@ -56,7 +56,7 @@
             justify-content: center;
             padding: 30px;
             text-align: center;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.25s ease;
         }
 
         .mask-title {
@@ -323,7 +323,7 @@
     <div class="stage" id="stageArea">
         <video id="webcam" autoplay playsinline muted></video>
 
-        <img id="frameOverlayImg" class="frame-overlay-img" crossorigin="anonymous" alt="Murph CT Titã 2026">
+        <img id="frameOverlayImg" class="frame-overlay-img" crossorigin="anonymous" decoding="async" fetchpriority="high" alt="Murph CT Titã 2026">
 
         <div class="badge-card" id="badgeCard">
             <div class="badge-title-wrap" onclick="nextBadge()" title="Toque para mudar frase">
@@ -359,8 +359,10 @@
     </div>
 
     <script>
+        const APP_VERSION = '2026.12.05-murph-v7';
+        const OVERLAY_URL = "https://i.ibb.co/tpFQDh8T/semfundodefiniti.png?v=" + encodeURIComponent(APP_VERSION);
+
         (async function purgeOldCacheOnOpen() {
-            const APP_VERSION = '2026.12.05-murph-v7';
             const VERSION_KEY = 'murph_ct_tita_app_ver';
             const RELOAD_GUARD_KEY = 'murph_ct_tita_reloaded_' + APP_VERSION;
 
@@ -390,12 +392,21 @@
                     }
 
                     const cleanUrl = window.location.origin + window.location.pathname;
-                    window.location.replace(cleanUrl + '?v=' + encodeURIComponent(APP_VERSION) + '&nocache=' + Date.now());
+                    window.location.replace(cleanUrl + '?v=' + encodeURIComponent(APP_VERSION));
                 } else {
                     localStorage.setItem(VERSION_KEY, APP_VERSION);
                 }
             } catch (e) {}
         })();
+
+        function preloadOverlayImage() {
+            const frameOverlayImg = document.getElementById('frameOverlayImg');
+            if (frameOverlayImg && frameOverlayImg.src !== OVERLAY_URL) {
+                frameOverlayImg.src = OVERLAY_URL;
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', preloadOverlayImage);
 
         const SUBTITLE_TEXT = "MURPH CT TITÃ 2026";
 
@@ -461,41 +472,20 @@
         })();
 
         function initializeExperience() {
-            const frameOverlayImg = document.getElementById('frameOverlayImg');
+            preloadOverlayImage();
             const maskScreen = document.getElementById('maskScreen');
             const stageArea = document.getElementById('stageArea');
-            const cacheBuster = 'v=' + Date.now();
 
-            if (frameOverlayImg) {
-                frameOverlayImg.src = "https://i.ibb.co/tpFQDh8T/semfundodefiniti.png?" + cacheBuster;
+            if (maskScreen) {
+                maskScreen.style.opacity = '0';
+                setTimeout(function() {
+                    maskScreen.style.display = 'none';
+                    if (stageArea) stageArea.classList.add('active');
+                }, 150);
+            } else if (stageArea) {
+                stageArea.classList.add('active');
             }
-
-            let revealed = false;
-            function revealStage() {
-                if (revealed) return;
-                revealed = true;
-                if (maskScreen) {
-                    maskScreen.style.opacity = '0';
-                    setTimeout(function() {
-                        maskScreen.style.display = 'none';
-                        if (stageArea) stageArea.classList.add('active');
-                    }, 300);
-                } else if (stageArea) {
-                    stageArea.classList.add('active');
-                }
-                startCamera(currentFacingMode);
-            }
-
-            if (frameOverlayImg) {
-                frameOverlayImg.onload = revealStage;
-                frameOverlayImg.onerror = revealStage;
-                if (frameOverlayImg.complete && frameOverlayImg.naturalWidth !== 0) {
-                    revealStage();
-                }
-            } else {
-                revealStage();
-            }
-            setTimeout(revealStage, 800);
+            startCamera(currentFacingMode);
         }
 
         async function startCamera(facing) {
